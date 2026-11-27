@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>¿Dónde está León? · Posiciones en chino</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Noto+Sans+SC:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   1. COLORES Y TIPOGRAFÍA (tokens)
+   ========================================================= */
+:root {
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  color-scheme: light;
+
+  --font: 'Baloo 2', 'Nunito', 'Trebuchet MS', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --zh: 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Heiti SC', sans-serif;
+
+  --bg: #e9f4f2;
+  --bg-dot: #d5ebe6;
+  --paper: #ffffff;
+  --ink: #3a2e4d;
+  --ink-soft: #6f6382;
+  --line: #d9cfe6;
+  --grid: #f3b9b9;
+
+  --pink: #ffd3e0;   --pink-deep: #e98aa6;
+  --lemon: #fff0b3;  --lemon-deep: #e2b437;
+  --sky: #cfe6ff;    --sky-deep: #6fa6dc;
+  --mint: #c8eed8;   --mint-deep: #4fb985;
+  --lilac: #e2d8ff;  --lilac-deep: #9b86e0;
+  --peach: #ffd9c2;
+
+  --ok: #2fa56b;     --ok-bg: #d6f5e4;
+  --bad: #e25c5c;    --bad-bg: #ffe0e0;
+  --lion: #f59f3a;   --lion-deep: #d9801c;
+  --on-lion: #ffffff;
+  --press: rgba(58, 46, 77, .14);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #1d2128;  --bg-dot: #262b34;
+    --paper: #2a2f3a; --ink: #f3eefb; --ink-soft: #b9b0c9; --line: #434a59; --grid: #7a4a52;
+    --pink: #4d2e3b;  --pink-deep: #f0a0b8;
+    --lemon: #4a4128; --lemon-deep: #f0cc64;
+    --sky: #26384d;   --sky-deep: #8fbdf0;
+    --mint: #234338;  --mint-deep: #6fd3a2;
+    --lilac: #352d52; --lilac-deep: #b6a5f0;
+    --peach: #4b3427;
+    --ok: #5fd69a; --ok-bg: #1f4334; --bad: #ff8a8a; --bad-bg: #4b2626;
+    --lion: #f6a94e; --lion-deep: #c97716; --on-lion: #2a1a05;
+    --press: rgba(0, 0, 0, .35);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #1d2128;  --bg-dot: #262b34;
+  --paper: #2a2f3a; --ink: #f3eefb; --ink-soft: #b9b0c9; --line: #434a59; --grid: #7a4a52;
+  --pink: #4d2e3b;  --pink-deep: #f0a0b8;
+  --lemon: #4a4128; --lemon-deep: #f0cc64;
+  --sky: #26384d;   --sky-deep: #8fbdf0;
+  --mint: #234338;  --mint-deep: #6fd3a2;
+  --lilac: #352d52; --lilac-deep: #b6a5f0;
+  --peach: #4b3427;
+  --ok: #5fd69a; --ok-bg: #1f4334; --bad: #ff8a8a; --bad-bg: #4b2626;
+  --lion: #f6a94e; --lion-deep: #c97716; --on-lion: #2a1a05;
+  --press: rgba(0, 0, 0, .35);
+}
+
+/* =========================================================
+   2. BASE
+   ========================================================= */
+html { scroll-padding-top: env(safe-area-inset-top, 0px); -webkit-text-size-adjust: 100%; }
+*, *::before, *::after { box-sizing: inherit; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font);
+  font-size: 1.125rem;
+  line-height: 1.4;
+  color: var(--ink);
+  background-color: var(--bg);
+  background-image: radial-gradient(var(--bg-dot) 2px, transparent 2.5px);
+  background-size: 26px 26px;
+}
+button { font: inherit; color: inherit; }
+img, svg { max-width: 100%; }
+#app { max-width: 1100px; margin: 0 auto; padding: 20px 18px 40px; }
+:focus-visible { outline: 4px solid var(--sky-deep); outline-offset: 3px; border-radius: 14px; }
+
+.zh { font-family: var(--zh); font-weight: 700; letter-spacing: .02em; }
+.py { display: block; font-family: var(--font); font-weight: 600; font-size: .62em; color: var(--ink-soft); letter-spacing: 0; line-height: 1.1; margin-top: .15em; }
+body.no-pinyin .py { display: none; }
+.zhb { display: inline-flex; flex-direction: column; align-items: center; }
+.emo { font-size: 1.5em; line-height: 1; }
+
+/* Botones */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .4em;
+  min-height: 56px; padding: 10px 26px;
+  border: 0; border-radius: 999px; cursor: pointer;
+  font-weight: 800; font-size: 1.2rem;
+  background: var(--lion); color: var(--on-lion);
+  box-shadow: 0 5px 0 var(--lion-deep);
+  transition: transform .08s, box-shadow .08s;
+}
+.btn:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--lion-deep); }
+.btn-soft { background: var(--paper); color: var(--ink); box-shadow: 0 5px 0 var(--line); }
+.btn-soft:active { box-shadow: 0 1px 0 var(--line); }
+.btn-small { min-height: 46px; font-size: 1.05rem; padding: 6px 18px; }
+
+.chip {
+  border: 2px solid var(--line); background: var(--paper); color: var(--ink);
+  border-radius: 999px; padding: 6px 14px; min-height: 44px; cursor: pointer; font-weight: 700; font-size: 1rem;
+}
+.chip[aria-pressed="true"] { border-color: var(--mint-deep); background: var(--mint); }
+
+/* =========================================================
+   3. PANTALLA DE INICIO
+   ========================================================= */
+.hero { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin: 6px 0 22px; }
+.hero .mascot { width: 104px; height: 104px; flex: none; animation: bob 3.2s ease-in-out infinite; }
+.hero-text { flex: 1 1 280px; }
+.hero h1 { margin: 0; font-size: clamp(2.2rem, 5vw, 3.2rem); line-height: 1; font-weight: 800; }
+.hero h1 .zh-title { font-family: var(--zh); font-size: .7em; color: var(--lion-deep); margin-left: .25em; }
+.hero p { margin: 6px 0 0; color: var(--ink-soft); font-size: 1.2rem; }
+.hero .chip { align-self: flex-start; }
+
+.game-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+.game-card {
+  position: relative; display: flex; flex-direction: column; gap: 6px;
+  background: var(--tint); border-radius: 30px 30px 30px 10px;
+  padding: 18px 20px 20px; border: 3px solid transparent;
+}
+.game-card:nth-child(even) { border-radius: 30px 30px 10px 30px; }
+.game-card .art {
+  background: var(--paper); border-radius: 22px; height: 118px;
+  display: grid; place-items: center; margin-bottom: 6px;
+}
+.game-card .art svg { width: 150px; height: 100px; }
+.game-card h2 { margin: 0; font-size: 1.5rem; line-height: 1.1; }
+.game-card p { margin: 0 0 8px; color: var(--ink-soft); font-size: 1.05rem; flex: 1; }
+.game-card .bottom { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.stars { font-size: 1.4rem; letter-spacing: 2px; color: var(--lion); white-space: nowrap; }
+.stars .off { color: var(--line); }
+.game-card .stars { font-size: 1.15rem; }
+.foot { margin-top: 26px; text-align: center; color: var(--ink-soft); font-size: 1rem; }
+
+/* =========================================================
+   4. PANTALLA DE JUEGO
+   ========================================================= */
+.topbar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.topbar h2 { margin: 0; flex: 1 1 200px; font-size: clamp(1.5rem, 3.5vw, 2rem); line-height: 1.1; }
+.instr { margin: 10px 0 12px; font-size: 1.2rem; color: var(--ink-soft); }
+.progress { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+.progress-track { flex: 1; height: 18px; background: var(--paper); border-radius: 999px; border: 3px solid var(--line); overflow: hidden; }
+.progress-fill { height: 100%; width: 0; background: var(--tint-deep); border-radius: 999px; transition: width .4s ease; }
+.progress-text { font-weight: 800; font-size: 1.15rem; min-width: 4.2em; text-align: right; }
+
+.stage { min-height: 300px; }
+.feedback { min-height: 64px; margin-top: 18px; display: flex; justify-content: center; }
+.feedback .msg {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 8px 22px 8px 10px; border-radius: 999px; font-weight: 800; font-size: 1.3rem;
+  animation: pop .35s ease;
+}
+.feedback .msg svg { width: 46px; height: 46px; }
+.feedback .good { background: var(--ok-bg); color: var(--ok); }
+.feedback .bad { background: var(--bad-bg); color: var(--bad); }
+
+/* Tarjetas de opciones */
+.opt, .pcard, .tile {
+  border: 3px solid var(--line); background: var(--paper); color: var(--ink);
+  border-radius: 20px; cursor: pointer;
+  box-shadow: 0 5px 0 var(--line);
+  transition: transform .08s, box-shadow .08s, background-color .2s, border-color .2s, opacity .2s;
+  -webkit-tap-highlight-color: transparent;
+}
+.opt:active:not(:disabled), .pcard:active:not(:disabled), .tile:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 1px 0 var(--line); }
+.ok { background: var(--ok-bg) !important; border-color: var(--ok) !important; box-shadow: 0 5px 0 var(--ok) !important; }
+.bad { background: var(--bad-bg) !important; border-color: var(--bad) !important; box-shadow: 0 5px 0 var(--bad) !important; }
+.dim { opacity: .4; }
+.opt:disabled { cursor: default; }
+
+.options { display: grid; gap: 16px; }
+.options.col3 { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+.options.col4 { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 640px; margin: 0 auto; }
+.es-opt { min-height: 92px; padding: 12px 16px; font-size: 1.45rem; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 10px; text-align: center; }
+.zh-opt { min-height: 130px; padding: 12px; font-size: 2.4rem; display: grid; place-items: center; }
+
+/* Tarjeta grande con cuadrícula de escritura (田字格) */
+.tianzi {
+  position: relative; background: var(--paper); border-radius: 28px; border: 3px solid var(--line);
+  padding: 24px 30px; margin: 0 auto 22px; max-width: 520px; text-align: center;
+}
+.tianzi .word {
+  position: relative; display: inline-flex; flex-direction: column; align-items: center;
+  font-size: clamp(3.4rem, 11vw, 5.5rem); line-height: 1.15; padding: 6px 22px;
+}
+.tianzi .word::before {
+  content: ""; position: absolute; inset: 0 0 auto 0; height: calc(1.15em + 12px);
+  border: 2px solid var(--grid); border-radius: 6px;
+  background:
+    linear-gradient(var(--grid), var(--grid)) center / 100% 0 no-repeat,
+    repeating-linear-gradient(90deg, var(--grid) 0 6px, transparent 6px 12px) center / 100% 2px no-repeat,
+    repeating-linear-gradient(0deg, var(--grid) 0 6px, transparent 6px 12px) center / 2px 100% no-repeat;
+  opacity: .75; z-index: 0;
+}
+.tianzi .word > * { position: relative; z-index: 1; }
+.tianzi .word .py { font-size: .32em; margin-top: .35em; }
+.tianzi.es-prompt .word { font-family: var(--font); font-size: clamp(2.2rem, 7vw, 3.4rem); font-weight: 800; flex-direction: row; gap: 14px; }
+.tianzi.es-prompt .word::before { display: none; }
+.speak {
+  display: none; position: absolute; top: 12px; right: 12px; width: 54px; height: 54px;
+  border-radius: 50%; border: 3px solid var(--line); background: var(--paper); cursor: pointer; font-size: 1.5rem;
+}
+body.has-voice .speak { display: grid; place-items: center; }
+
+/* Juego 1: parejas */
+.pairs { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 26px; max-width: 820px; margin: 0 auto; }
+.pairs-col { display: flex; flex-direction: column; gap: 14px; }
+.pcard { min-height: 84px; padding: 10px 14px; display: flex; align-items: center; justify-content: center; gap: 10px; text-align: center; }
+.pcard.zh-side { font-size: 2rem; }
+.pcard.es-side { font-size: 1.3rem; font-weight: 700; }
+.pcard.sel { border-color: var(--sky-deep); background: var(--sky); box-shadow: 0 5px 0 var(--sky-deep); transform: translateY(-3px); }
+.pcard.matched { cursor: default; }
+
+/* Juegos 2 y 4: oraciones */
+.tiles { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-bottom: 22px; }
+.tile { min-width: 84px; min-height: 84px; padding: 8px 16px; font-size: 2rem; display: inline-grid; place-items: center; touch-action: manipulation; }
+.tile[draggable="true"] { cursor: grab; }
+.sentence-card { background: var(--paper); border: 3px solid var(--line); border-radius: 28px; padding: 22px 18px; max-width: 760px; margin: 0 auto; text-align: center; }
+.sentence { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 6px 10px; font-size: clamp(2rem, 6vw, 2.8rem); }
+.token { display: inline-flex; flex-direction: column; align-items: center; }
+.punct { font-family: var(--zh); font-weight: 700; align-self: flex-start; }
+.slot {
+  display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+  min-width: 2.2em; min-height: 1.6em; padding: 0 .2em;
+  border: 3px dashed var(--tint-deep); border-radius: 16px; background: var(--tint);
+}
+.slot.over { transform: scale(1.06); }
+.slot.filled { border-style: solid; }
+.hint { margin: 16px 0 0; font-size: 1.3rem; color: var(--ink-soft); }
+.hint strong { color: var(--ink); font-weight: 800; }
+.hint.lead { margin: 0 0 16px; font-size: clamp(1.4rem, 4vw, 1.9rem); color: var(--ink); font-weight: 800; }
+
+.dialog { display: flex; flex-direction: column; gap: 14px; max-width: 520px; margin: 0 auto; }
+.bubble { display: flex; align-items: flex-end; gap: 10px; }
+.bubble.right { justify-content: flex-end; }
+.bubble .who { font-size: 2.4rem; line-height: 1; }
+.bubble-body { background: var(--tint); border-radius: 24px; padding: 12px 20px; font-size: clamp(2rem, 6vw, 2.6rem); }
+.bubble.left .bubble-body { border-bottom-left-radius: 6px; background: var(--sky); }
+.bubble.right .bubble-body { border-bottom-right-radius: 6px; background: transparent; padding: 0; }
+
+.order-line {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px;
+  min-height: 116px; padding: 14px; border-radius: 22px;
+  border: 3px dashed var(--tint-deep); background: var(--tint);
+}
+.order-line .placeholder { color: var(--ink-soft); font-size: 1.15rem; }
+.order-line .punct { font-size: 2rem; align-self: center; }
+.bank { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin: 22px 0 10px; min-height: 92px; }
+.row-actions { display: flex; justify-content: center; margin-top: 8px; }
+
+/* Pantalla final */
+.end { max-width: 620px; margin: 10px auto; background: var(--paper); border-radius: 34px; border: 3px solid var(--line); padding: 26px 24px 28px; text-align: center; }
+.end .mascot { width: 130px; height: 130px; margin: 0 auto; animation: bob 2s ease-in-out infinite; }
+.end h2 { margin: 6px 0 2px; font-size: 2.4rem; }
+.end .stars { font-size: 2.6rem; margin: 4px 0; }
+.end .score { font-size: 1.5rem; margin: 4px 0; }
+.end .score b { font-size: 1.3em; color: var(--lion-deep); }
+.end .note { color: var(--ink-soft); margin: 4px 0 18px; }
+.end .review { text-align: left; background: var(--bg); border-radius: 20px; padding: 12px 16px; margin: 0 0 20px; }
+.end .review h3 { margin: 0 0 8px; font-size: 1.15rem; }
+.end .review ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.end .review li { background: var(--paper); border-radius: 14px; padding: 6px 12px; display: flex; align-items: center; gap: 8px; font-size: 1.05rem; }
+.end .review li .zh { font-size: 1.4rem; }
+.end-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+
+/* Animaciones */
+@keyframes pop { 0% { transform: scale(.7); opacity: 0; } 70% { transform: scale(1.08); opacity: 1; } 100% { transform: scale(1); } }
+@keyframes shake { 0%,100% { transform: translateX(0); } 20% { transform: translateX(-9px); } 40% { transform: translateX(8px); } 60% { transform: translateX(-6px); } 80% { transform: translateX(4px); } }
+@keyframes bob { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-6px) rotate(2deg); } }
+@keyframes fall { to { transform: translate(var(--dx), 110vh) rotate(720deg); } }
+.pop { animation: pop .4s ease; }
+.shake { animation: shake .45s ease; }
+.confetti { position: fixed; top: -20px; width: 12px; height: 16px; border-radius: 4px; z-index: 50; pointer-events: none; animation: fall linear forwards; }
+
+@media (max-width: 560px) {
+  #app { padding: 14px 12px 32px; }
+  .pairs { gap: 12px; }
+  .pcard.zh-side { font-size: 1.6rem; }
+  .pcard.es-side { font-size: 1.05rem; }
+  .tile { min-width: 70px; min-height: 74px; font-size: 1.7rem; }
+  .zh-opt { font-size: 2rem; min-height: 110px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .confetti { display: none; }
+}
+/* =========================================================
+   EXTRA: juegos de posiciones
+   ========================================================= */
+.plan { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: -6px 0 20px; color: var(--ink-soft); font-size: 1.05rem; }
+.plan b { color: var(--ink); }
+.badge { position: absolute; top: -12px; left: -8px; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--lion); color: var(--on-lion); font-weight: 800; font-size: 1.3rem; box-shadow: 0 4px 0 var(--lion-deep); }
+.mins { font-weight: 700; color: var(--ink-soft); font-size: 1rem; }
+
+.scene { display: block; width: 100%; height: auto; border-radius: 18px; }
+.scene-box { max-width: 560px; margin: 0 auto 20px; border: 3px solid var(--line); border-radius: 28px; overflow: hidden; background: #eaf5ff; position: relative; }
+.scene-box .scene { border-radius: 0; }
+.question { text-align: center; margin: 0 0 16px; font-size: clamp(1.4rem, 4vw, 1.9rem); font-weight: 800; }
+.zh-opt.small { min-height: 104px; font-size: 2.2rem; }
+
+/* Aprender */
+.learn-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 16px; }
+.learn-card { padding: 10px 10px 14px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+.learn-card .scene { border: 2px solid var(--line); }
+.learn-card .zhb { font-size: 2.2rem; }
+.learn-card .es { font-size: 1.25rem; font-weight: 800; min-height: 1.6em; color: var(--ok); }
+.learn-card:not(.open) .es { visibility: hidden; }
+
+/* Ponelo en su lugar */
+.prompt { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; margin: 0 0 16px; font-size: clamp(1.5rem, 4.5vw, 2.1rem); font-weight: 800; text-align: center; }
+.prompt .zhb { font-size: 1.6em; background: var(--paper); border: 3px solid var(--tint-deep); border-radius: 20px; padding: 4px 18px; }
+.zone { fill: rgba(111, 166, 220, 0); stroke: rgba(111, 166, 220, .55); stroke-width: 2; stroke-dasharray: 6 6; cursor: pointer; transition: fill .2s; }
+.zone:hover { fill: rgba(111, 166, 220, .16); }
+.zone.flash-bad { fill: rgba(226, 92, 92, .3); stroke: #e25c5c; }
+.zone.flash-ok { fill: rgba(47, 165, 107, .22); stroke: #2fa56b; }
+.zone-ring { fill: rgba(255, 232, 239, .01); }
+.placed { opacity: 0; transition: opacity .25s; }
+.placed.show { opacity: 1; }
+
+/* A moverse */
+.move-card { max-width: 620px; margin: 0 auto; background: var(--paper); border: 3px solid var(--line); border-radius: 30px; padding: 24px 20px; text-align: center; min-height: 280px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+.count { font-size: 7rem; font-weight: 800; color: var(--tint-deep); line-height: 1; animation: pop .5s ease; }
+.says { font-size: 1.6rem; font-weight: 800; color: var(--lion-deep); }
+.move-word { font-size: clamp(4rem, 14vw, 6.5rem); line-height: 1.1; }
+.move-word .py { font-size: .3em; }
+.helpbox { font-size: 1.5rem; font-weight: 700; background: var(--tint); border-radius: 20px; padding: 10px 18px; }
+.teacher { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 18px; }
+.btn-ok { background: var(--ok); box-shadow: 0 5px 0 #1f7a4d; color: #fff; }
+.btn-no { background: var(--bad); box-shadow: 0 5px 0 #b03c3c; color: #fff; }
+.intro { max-width: 640px; margin: 0 auto; background: var(--paper); border: 3px solid var(--line); border-radius: 30px; padding: 22px; text-align: center; }
+.intro p { font-size: 1.2rem; margin: 0 0 14px; }
+.intro .choices { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+.intro .choices + .choices { margin-top: 14px; }
+.seg { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 16px; }
+.seg .chip { font-size: 1.15rem; padding: 8px 18px; min-height: 50px; }
+
+/* Ruleta */
+.wheel-wrap { position: relative; width: min(340px, 86vw); margin: 0 auto 18px; }
+.wheel-wrap .pointer { position: absolute; left: 50%; top: -6px; transform: translateX(-50%); width: 0; height: 0; border-left: 18px solid transparent; border-right: 18px solid transparent; border-top: 30px solid var(--lion-deep); z-index: 2; filter: drop-shadow(0 2px 0 rgba(0,0,0,.15)); }
+.wheel { display: block; width: 100%; height: auto; transition: transform 3.2s cubic-bezier(.17,.67,.21,1); }
+.challenge { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 14px; font-size: clamp(1.3rem, 4vw, 1.7rem); font-weight: 800; }
+.challenge .thing { display: inline-flex; flex-direction: column; align-items: center; font-size: 1rem; color: var(--ink-soft); }
+.challenge .thing .emo { font-size: 3.2rem; }
+.challenge .zhb { font-size: 2.6em; background: var(--tint); border-radius: 22px; padding: 4px 18px; }
+
+/* Memotest */
+.scoreboard { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.player { background: var(--paper); border: 3px solid var(--line); border-radius: 999px; padding: 6px 18px; font-weight: 800; font-size: 1.2rem; }
+.player.turn { border-color: var(--tint-deep); background: var(--tint); transform: scale(1.06); }
+.memo-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; max-width: 760px; margin: 0 auto; }
+.mcard { aspect-ratio: 4 / 5; perspective: 800px; border: 0; padding: 0; background: none; cursor: pointer; }
+.mcard-in { position: relative; width: 100%; height: 100%; transition: transform .45s; transform-style: preserve-3d; }
+.mcard.up .mcard-in { transform: rotateY(180deg); }
+.mface { position: absolute; inset: 0; border-radius: 18px; backface-visibility: hidden; -webkit-backface-visibility: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border: 3px solid var(--line); box-shadow: 0 5px 0 var(--line); padding: 6px; overflow: hidden; }
+.mface.back { background: var(--tint); background-image: radial-gradient(rgba(255,255,255,.55) 3px, transparent 3.5px); background-size: 18px 18px; border-color: var(--tint-deep); }
+.mface.back svg { width: 58%; height: auto; }
+.mface.front { background: var(--paper); transform: rotateY(180deg); }
+.mface.front .zhb { font-size: clamp(1.5rem, 5vw, 2.4rem); }
+.mface.front .scene { border-radius: 10px; }
+.mface.front .lbl { font-weight: 800; font-size: clamp(.8rem, 2.4vw, 1.05rem); line-height: 1.1; }
+.mcard.done .mface.front { border-color: var(--ok); box-shadow: 0 5px 0 var(--ok); background: var(--ok-bg); }
+.mcard.miss .mface.front { border-color: var(--bad); box-shadow: 0 5px 0 var(--bad); }
+@media (max-width: 560px) { .memo-grid { gap: 8px; } .mface { border-radius: 12px; padding: 4px; } }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* =========================================================
+   1. PALABRAS DE POSICIÓN
+   opp = el contrario · safe = opciones incorrectas que NUNCA
+   describen también el dibujo (así no hay respuestas ambiguas)
+   ========================================================= */
+const WORDS = [
+  { id: 'shang', zh: '上面', py: 'shàngmiàn', es: 'arriba / encima', opp: 'xia', safe: ['xia', 'li', 'zhong', 'hou'] },
+  { id: 'xia', zh: '下面', py: 'xiàmiàn', es: 'abajo / debajo', opp: 'shang', safe: ['shang', 'li', 'zhong', 'qian'] },
+  { id: 'zuo', zh: '左边', py: 'zuǒbian', es: 'a la izquierda', opp: 'you', safe: ['you', 'shang', 'xia', 'li'] },
+  { id: 'you', zh: '右边', py: 'yòubian', es: 'a la derecha', opp: 'zuo', safe: ['zuo', 'shang', 'xia', 'li'] },
+  { id: 'qian', zh: '前面', py: 'qiánmiàn', es: 'adelante / delante', opp: 'hou', safe: ['hou', 'shang', 'xia', 'li'] },
+  { id: 'hou', zh: '后面', py: 'hòumiàn', es: 'atrás / detrás', opp: 'qian', safe: ['qian', 'xia', 'li', 'zhong'] },
+  { id: 'li', zh: '里面', py: 'lǐmiàn', es: 'adentro', opp: 'wai', safe: ['wai', 'shang', 'xia', 'zhong'] },
+  { id: 'wai', zh: '外面', py: 'wàimiàn', es: 'afuera', opp: 'li', safe: ['li', 'zhong', 'shang', 'xia'] },
+  { id: 'zhong', zh: '中间', py: 'zhōngjiān', es: 'en el medio', safe: ['li', 'shang', 'xia'] },
+  { id: 'pang', zh: '旁边', py: 'pángbiān', es: 'al lado', safe: ['li', 'shang', 'xia', 'zhong'] },
+  { id: 'dui', zh: '对面', py: 'duìmiàn', es: 'enfrente', safe: ['li', 'shang', 'xia', 'zhong'] },
+  { id: 'fu', zh: '附近', py: 'fùjìn', es: 'cerca', safe: ['li', 'shang', 'xia', 'zhong'] },
+];
+const W = Object.fromEntries(WORDS.map(w => [w.id, w]));
+
+/* Consignas para "¡A moverse!" */
+const MOVES = {
+  shang: ['🙌', '¡Manos arriba! Tocá el cielo.'],
+  xia: ['👇', '¡Agachate y tocá el piso!'],
+  zuo: ['⬅️', '¡Saltá a la izquierda!'],
+  you: ['➡️', '¡Saltá a la derecha!'],
+  qian: ['🦶', '¡Un paso adelante!'],
+  hou: ['🔙', '¡Un paso atrás!'],
+  li: ['🤲', '¡Meté las manos adentro de los bolsillos o del buzo!'],
+  wai: ['👐', '¡Sacá las manos afuera!'],
+  zhong: ['🎯', '¡Corré al medio del aula!'],
+  pang: ['🧍', '¡Parate al lado de tu profe!'],
+  dui: ['👀', '¡Parate enfrente de tu profe!'],
+  fu: ['🚪', '¡Andá cerca de la puerta!'],
+};
+
+/* Objetos para la ruleta (cosas que hay en cualquier aula) */
+const MOVERS = [{ e: '✏️', n: 'el lápiz' }, { e: '📏', n: 'la regla' }, { e: '🖍️', n: 'el crayón' }, { e: '🧸', n: 'el peluche' }];
+const REFS = [{ e: '📘', n: 'el cuaderno' }, { e: '🎒', n: 'la mochila' }, { e: '🥤', n: 'el vaso' }];
+const CONTAINERS = [{ e: '🎒', n: 'la mochila' }, { e: '🥤', n: 'el vaso' }];
+const PREP = { shang: 'arriba de', xia: 'abajo de', zuo: 'a la izquierda de', you: 'a la derecha de', qian: 'adelante de', hou: 'atrás de', li: 'adentro de', wai: 'afuera de', pang: 'al lado de', dui: 'enfrente de', fu: 'cerca de' };
+const de = (prep, ref) => (prep + ' ' + ref).replace(/de el /, 'del ');
+
+/* =========================================================
+   2. UTILIDADES
+   ========================================================= */
+function shuffle(arr) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+const sample = (arr, n) => shuffle(arr).slice(0, n);
+const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+const zhBlock = (zh, py) => `<span class="zhb"><span class="zh">${zh}</span>${py ? `<span class="py">${py}</span>` : ''}</span>`;
+const zw = w => zhBlock(w.zh, w.py);
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('pos-leon:' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('pos-leon:' + k, JSON.stringify(v)); } catch (e) {} },
+};
+/* Opciones: la correcta + su contrario (si está entre las seguras) + otra segura */
+function optionsFor(w, n = 3) {
+  const safe = w.safe.map(id => W[id]);
+  const opp = w.opp && safe.includes(W[w.opp]) ? [W[w.opp]] : [];
+  const rest = shuffle(safe.filter(x => !opp.includes(x)));
+  return shuffle([w, ...opp, ...rest].slice(0, n));
+}
+
+let zhVoice = null;
+function loadVoices() {
+  if (!('speechSynthesis' in window)) return;
+  const v = speechSynthesis.getVoices();
+  zhVoice = v.find(x => /^zh[-_]CN/i.test(x.lang)) || v.find(x => /^zh/i.test(x.lang)) || null;
+  document.body.classList.toggle('has-voice', !!zhVoice);
+}
+if ('speechSynthesis' in window) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
+function speak(text) {
+  if (!zhVoice) return;
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = zhVoice.lang; u.voice = zhVoice; u.rate = .8;
+  speechSynthesis.cancel(); speechSynthesis.speak(u);
+}
+
+/* =========================================================
+   3. DIBUJOS
+   ========================================================= */
+function lion(happy) {
+  let mane = '';
+  for (let i = 0; i < 14; i++) {
+    const a = i / 14 * Math.PI * 2, x = 50 + Math.cos(a) * 34, y = 52 + Math.sin(a) * 34;
+    mane += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="13" fill="${i % 2 ? '#f59f3a' : '#f7b452'}"/>`;
+  }
+  const mouth = happy
+    ? '<path d="M42 66 Q50 78 58 66 Z" fill="#8a3f33"/><path d="M45 70 Q50 75 55 70" fill="#ff8f8f"/>'
+    : '<path d="M43 66 Q50 72 57 66" stroke="#8a3f33" stroke-width="2.6" fill="none" stroke-linecap="round"/>';
+  return `<svg viewBox="0 0 100 104" role="img" aria-label="León">
+    ${mane}<circle cx="50" cy="52" r="34" fill="#f59f3a"/>
+    <circle cx="29" cy="29" r="9" fill="#ffd88a"/><circle cx="29" cy="29" r="4.5" fill="#f6b39a"/>
+    <circle cx="71" cy="29" r="9" fill="#ffd88a"/><circle cx="71" cy="29" r="4.5" fill="#f6b39a"/>
+    <circle cx="50" cy="54" r="27" fill="#ffd88a"/>
+    <circle cx="40" cy="48" r="4.2" fill="#3a2e4d"/><circle cx="41.3" cy="46.6" r="1.3" fill="#fff"/>
+    <circle cx="60" cy="48" r="4.2" fill="#3a2e4d"/><circle cx="61.3" cy="46.6" r="1.3" fill="#fff"/>
+    <circle cx="33" cy="58" r="4.5" fill="#ffab9e" opacity=".75"/><circle cx="67" cy="58" r="4.5" fill="#ffab9e" opacity=".75"/>
+    <ellipse cx="50" cy="62" rx="12" ry="9" fill="#fff3d6"/>
+    <path d="M46 57 h8 q0 4.5 -4 5.5 q-4 -1 -4 -5.5 z" fill="#8a4b3a"/>
+    ${mouth}
+  </svg>`;
+}
+/* Cabeza de León para las escenas (centrada en 0,0, radio 30) */
+const HEAD = (() => {
+  let m = '';
+  for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2; m += `<circle cx="${(Math.cos(a) * 24).toFixed(1)}" cy="${(Math.sin(a) * 24).toFixed(1)}" r="9" fill="${i % 2 ? '#f59f3a' : '#f7b452'}"/>`; }
+  return m + `<circle r="25" fill="#f59f3a"/><circle cx="-15" cy="-15" r="6" fill="#ffd88a"/><circle cx="15" cy="-15" r="6" fill="#ffd88a"/>
+    <circle r="19" fill="#ffd88a"/><circle cx="-7" cy="-3" r="2.8" fill="#3a2e4d"/><circle cx="7" cy="-3" r="2.8" fill="#3a2e4d"/>
+    <ellipse cy="6" rx="8" ry="6" fill="#fff3d6"/><path d="M-3 2 h6 q0 3 -3 4 q-3 -1 -3 -4z" fill="#8a4b3a"/>
+    <path d="M-4 9 q4 3.5 8 0" stroke="#8a3f33" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
+})();
+const leo = (x, y, r) => `<g transform="translate(${x} ${y}) scale(${(r / 30).toFixed(3)})">${HEAD}</g>`;
+const SKY = '<rect width="200" height="150" fill="#eaf5ff"/><circle cx="178" cy="22" r="11" fill="#ffe27a"/><rect y="132" width="200" height="18" fill="#cdeed6"/><path d="M0 132 H200" stroke="#9fd8b2" stroke-width="2"/>';
+const box = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="#e9b47c" stroke="#b9814a" stroke-width="2.5"/><rect x="${x + w / 2 - 5}" y="${y + 1}" width="10" height="${h - 2}" fill="#f5d3a6"/>`;
+const table = (x, y, w) => `<rect x="${x + 6}" y="${y + 8}" width="7" height="${132 - y - 8}" fill="#c98a52"/><rect x="${x + w - 13}" y="${y + 8}" width="7" height="${132 - y - 8}" fill="#c98a52"/><rect x="${x}" y="${y}" width="${w}" height="10" rx="3" fill="#d99a62" stroke="#a86c3a" stroke-width="2"/>`;
+const ring = (cx, cy, rx, ry) => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="#ffe8ef" stroke="#e98aa6" stroke-width="4" stroke-dasharray="7 6"/>`;
+const house = x => `<rect x="${x}" y="92" width="50" height="40" fill="#ffd3e0" stroke="#e98aa6" stroke-width="2"/><polygon points="${x - 6},94 ${x + 25},64 ${x + 56},94" fill="#e98aa6"/><rect x="${x + 20}" y="108" width="12" height="24" rx="2" fill="#b97a56"/><rect x="${x + 6}" y="100" width="10" height="10" fill="#cfe6ff" stroke="#e98aa6"/>`;
+const tree = x => `<rect x="${x - 5}" y="98" width="10" height="34" fill="#b97a56"/><circle cx="${x}" cy="84" r="20" fill="#8fd3a8"/><circle cx="${x - 13}" cy="94" r="12" fill="#7cc897"/><circle cx="${x + 13}" cy="94" r="12" fill="#7cc897"/>`;
+const arrow = (x, y, dir) => { const s = dir === 'L' ? -1 : 1; return `<path d="M${x - 13 * s} ${y} H${x + 11 * s}" stroke="#6fa6dc" stroke-width="5" stroke-linecap="round"/><path d="M${x + 4 * s} ${y - 8} L${x + 13 * s} ${y} L${x + 4 * s} ${y + 8}" stroke="#6fa6dc" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`; };
+const ROAD = '<polygon points="90,96 110,96 138,150 62,150" fill="#b8bec9"/><path d="M100 100 L100 148" stroke="#fff" stroke-width="3" stroke-dasharray="7 7"/>';
+
+const SCENES = {
+  shang: () => table(50, 82, 100) + leo(100, 60, 22),
+  xia: () => table(50, 74, 100) + leo(100, 113, 18),
+  zuo: () => box(80, 82, 40, 50) + leo(42, 112, 20) + arrow(42, 80, 'L'),
+  you: () => box(80, 82, 40, 50) + leo(158, 112, 20) + arrow(158, 80, 'R'),
+  qian: () => box(66, 62, 68, 70) + leo(100, 112, 23),
+  hou: () => leo(118, 66, 22) + box(66, 72, 68, 60),
+  li: () => ring(100, 121, 74, 21) + leo(100, 108, 20),
+  wai: () => ring(76, 121, 58, 18) + leo(170, 110, 20),
+  zhong: () => box(16, 82, 44, 50) + box(140, 82, 44, 50) + leo(100, 112, 20),
+  pang: () => tree(80) + leo(116, 112, 20),
+  dui: () => ROAD + house(8) + leo(166, 112, 20),
+  fu: () => house(20) + '<ellipse cx="88" cy="137" rx="6" ry="2.5" fill="#9fd8b2"/><ellipse cx="102" cy="141" rx="6" ry="2.5" fill="#9fd8b2"/>' + leo(120, 112, 19),
+};
+const scene = id => `<svg class="scene" viewBox="0 0 200 150" role="img" aria-label="León ${W[id].es}">${SKY}${SCENES[id]()}</svg>`;
+
+/* Íconos de las tarjetas del menú */
+const mini = id => `<svg viewBox="0 0 200 150" aria-hidden="true">${SKY}${SCENES[id]()}</svg>`;
+const ICONS = {
+  aprender: mini('shang'), donde: mini('hou'), ponelo: mini('li'), moverse: mini('zuo'),
+  memo: `<svg viewBox="0 0 150 100" aria-hidden="true"><rect x="14" y="14" width="54" height="72" rx="12" fill="#e2d8ff" stroke="#9b86e0" stroke-width="3"/><g transform="translate(41 50) scale(.6)">${HEAD}</g><rect x="82" y="14" width="54" height="72" rx="12" fill="#fff" stroke="#9b86e0" stroke-width="3"/><text x="109" y="58" font-size="20" text-anchor="middle" font-family="'Noto Sans SC',sans-serif" font-weight="700" fill="#3a2e4d">里面</text></svg>`,
+  contrarios: `<svg viewBox="0 0 150 100" aria-hidden="true"><rect x="8" y="18" width="58" height="64" rx="12" fill="#fff" stroke="#e2b437" stroke-width="3"/><text x="37" y="58" font-size="20" text-anchor="middle" font-family="'Noto Sans SC',sans-serif" font-weight="700" fill="#3a2e4d">上面</text><rect x="84" y="18" width="58" height="64" rx="12" fill="#fff" stroke="#e2b437" stroke-width="3"/><text x="113" y="58" font-size="20" text-anchor="middle" font-family="'Noto Sans SC',sans-serif" font-weight="700" fill="#3a2e4d">下面</text><path d="M66 42 H84 M78 36 l6 6 l-6 6 M84 58 H66 M72 52 l-6 6 l6 6" stroke="#e2b437" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  ruleta: (() => { let s = '<svg viewBox="0 0 150 100" aria-hidden="true">'; const c = ['#ffd3e0', '#fff0b3', '#cfe6ff', '#c8eed8', '#e2d8ff', '#ffd9c2']; for (let i = 0; i < 6; i++) { const a0 = (i * 60 - 90) * Math.PI / 180, a1 = ((i + 1) * 60 - 90) * Math.PI / 180; s += `<path d="M75 52 L${75 + 42 * Math.cos(a0)} ${52 + 42 * Math.sin(a0)} A42 42 0 0 1 ${75 + 42 * Math.cos(a1)} ${52 + 42 * Math.sin(a1)} Z" fill="${c[i]}" stroke="#fff" stroke-width="2"/>`; } return s + '<circle cx="75" cy="52" r="8" fill="#f59f3a"/><path d="M66 4 L84 4 L75 18 Z" fill="#d9801c"/></svg>'; })(),
+};
+
+/* =========================================================
+   4. NAVEGACIÓN Y PIEZAS COMUNES
+   ========================================================= */
+const $app = document.getElementById('app');
+let roundId = 0;
+let pinyinOn = store.get('pinyin', true);
+document.body.classList.toggle('no-pinyin', !pinyinOn);
+const pinyinChip = () => `<button class="chip" data-pinyin-toggle aria-pressed="${pinyinOn}">Pinyin: ${pinyinOn ? 'sí' : 'no'}</button>`;
+
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-pinyin-toggle]')) {
+    pinyinOn = !pinyinOn; store.set('pinyin', pinyinOn);
+    document.body.classList.toggle('no-pinyin', !pinyinOn);
+    document.querySelectorAll('[data-pinyin-toggle]').forEach(b => { b.setAttribute('aria-pressed', pinyinOn); b.textContent = 'Pinyin: ' + (pinyinOn ? 'sí' : 'no'); });
+  }
+  const sp = e.target.closest('[data-speak]');
+  if (sp) speak(sp.dataset.speak);
+  if (e.target.closest('[data-home]')) showHome();
+});
+
+const starsHTML = n => `<span class="stars" aria-label="${n} de 3 estrellas">${[1, 2, 3].map(i => `<span class="${i <= n ? '' : 'off'}">★</span>`).join('')}</span>`;
+
+function gameShell(game, withProgress = true) {
+  $app.innerHTML = `
+  <div class="game" style="--tint:var(--${game.color});--tint-deep:var(--${game.color}-deep)">
+    <div class="topbar">
+      <button class="btn btn-soft btn-small" data-home>← Menú</button>
+      <h2>${game.name}</h2>
+      ${pinyinChip()}
+    </div>
+    <p class="instr">${game.instr}</p>
+    <div class="progress" ${withProgress ? '' : 'hidden'}><div class="progress-track"><div class="progress-fill"></div></div><span class="progress-text"></span></div>
+    <section class="stage"></section>
+    <div class="feedback" aria-live="polite"></div>
+  </div>`;
+  window.scrollTo(0, 0);
+  const fill = $app.querySelector('.progress-fill'), ptxt = $app.querySelector('.progress-text'), fb = $app.querySelector('.feedback');
+  const GOOD = ['¡Muy bien!', '¡Genial!', '¡Excelente!', '¡Bravo!', '¡Así se hace!', '¡Perfecto!'];
+  const BAD = ['Casi… ¡probá otra vez!', '¡Uy! Intentá de nuevo', 'Esa no es. ¡Seguí probando!'];
+  return {
+    stage: $app.querySelector('.stage'),
+    progress(done, total) { fill.style.width = (done / total * 100) + '%'; ptxt.textContent = `${done} / ${total}`; },
+    good(text) { fb.innerHTML = `<span class="msg good">${lion(true)}${text || pick(GOOD)}</span>`; },
+    bad(text) { fb.innerHTML = `<span class="msg bad">${text || pick(BAD)}</span>`; },
+    clear() { fb.innerHTML = ''; },
+  };
+}
+
+function bindOptions(stage, opts, isRight, ctx, onRight) {
+  let done = false;
+  stage.querySelectorAll('.opt').forEach(b => b.addEventListener('click', () => {
+    if (done || b.disabled) return;
+    const o = opts[+b.dataset.i];
+    if (isRight(o)) {
+      done = true; b.classList.add('ok', 'pop');
+      stage.querySelectorAll('.opt').forEach(x => { if (x !== b) { x.classList.add('dim'); x.disabled = true; } });
+      if (onRight) onRight(o, b);
+      ctx.right();
+    } else {
+      b.classList.remove('shake'); void b.offsetWidth; b.classList.add('bad', 'shake'); b.disabled = true;
+      ctx.wrong();
+    }
+  }));
+}
+
+/* Motor común: right = acierto · wrong = error (se reintenta) · fail = error y sigue */
+function runRound(game, items, isReview) {
+  const id = ++roundId, ui = gameShell(game), total = items.length, missed = [];
+  let idx = 0, score = 0;
+  function next() {
+    if (id !== roundId) return;
+    if (idx >= total) return showEnd(game, score, total, missed, isReview);
+    ui.progress(idx, total); ui.clear();
+    const q = items[idx]; let firstTry = true, answered = false;
+    ui.stage.innerHTML = '';
+    game.render(q, ui.stage, {
+      alive: () => id === roundId,
+      wrong(msg) { if (firstTry) { firstTry = false; missed.push(q); } ui.bad(msg); },
+      right(msg) {
+        if (answered) return; answered = true;
+        if (firstTry) score++;
+        idx++; ui.progress(idx, total); ui.good(msg);
+        setTimeout(next, game.delay || 1300);
+      },
+      fail(msg) {
+        if (answered) return; answered = true;
+        missed.push(q); idx++; ui.progress(idx, total); ui.bad(msg || '¡La próxima sale!');
+        setTimeout(next, game.delay || 1300);
+      },
+    });
+  }
+  next();
+}
+
+function startGame(game, items, isReview) {
+  if (game.start) return game.start(game, items, isReview);
+  runRound(game, items || game.makeRound(), isReview);
+}
+
+/* =========================================================
+   5. LOS JUEGOS
+   ========================================================= */
+
+/* 1 · Conocé las palabras */
+function showLearn(game) {
+  roundId++;
+  const ui = gameShell(game, false);
+  ui.stage.innerHTML = `<div class="learn-grid">${WORDS.map((w, i) => `
+    <button class="opt learn-card" data-i="${i}">${scene(w.id)}${zw(w)}<span class="es">${w.es}</span></button>`).join('')}</div>
+    <div class="row-actions" style="margin-top:22px"><button class="btn" data-home>¡Ya las conozco! Volver al menú</button></div>`;
+  ui.stage.querySelectorAll('.learn-card').forEach(b => b.addEventListener('click', () => {
+    b.classList.toggle('open'); speak(WORDS[+b.dataset.i].zh);
+  }));
+}
+
+/* 2 · ¿Dónde está León? */
+function renderWhere(w, stage, ctx) {
+  const opts = optionsFor(w);
+  stage.innerHTML = `
+    <p class="question">¿Dónde está León?</p>
+    <div class="scene-box pop">${scene(w.id)}</div>
+    <div class="options col3">${opts.map((o, i) => `<button class="opt zh-opt small" data-i="${i}">${zw(o)}</button>`).join('')}</div>`;
+  bindOptions(stage, opts, o => o === w, ctx, o => speak(o.zh));
+}
+
+/* 3 · ¡Ponelo en su lugar! */
+const PLACE_TABLE = {
+  shang: { r: [52, 26, 96, 54], at: [100, 58, 20] },
+  xia: { r: [72, 92, 56, 40], at: [100, 114, 16] },
+  zuo: { r: [4, 56, 44, 76], at: [28, 112, 18] },
+  you: { r: [152, 56, 44, 76], at: [172, 112, 18] },
+};
+function renderPlace(w, stage, ctx) {
+  const isTable = w.id in PLACE_TABLE;
+  let art, zones;
+  if (isTable) {
+    art = table(50, 82, 100);
+    zones = Object.entries(PLACE_TABLE).map(([id, z]) => `<rect class="zone" data-z="${id}" x="${z.r[0]}" y="${z.r[1]}" width="${z.r[2]}" height="${z.r[3]}" rx="12"/>`).join('');
+  } else {
+    art = ring(100, 112, 66, 26);
+    zones = `<rect class="zone" data-z="wai" x="4" y="40" width="192" height="106" rx="14"/>
+             <ellipse class="zone zone-ring" data-z="li" cx="100" cy="112" rx="64" ry="24"/>`;
+  }
+  const POS = { ...Object.fromEntries(Object.entries(PLACE_TABLE).map(([k, v]) => [k, v.at])), li: [100, 104, 18], wai: [168, 66, 18] };
+  stage.innerHTML = `
+    <div class="prompt"><span>¡Poné a León</span>${zw(w)}<span>!</span></div>
+    <div class="scene-box"><svg class="scene" viewBox="0 0 200 150">${SKY}${art}${zones}<g class="placed"></g></svg></div>`;
+  speak(w.zh);
+  const placed = stage.querySelector('.placed');
+  let done = false;
+  stage.querySelectorAll('.zone').forEach(z => z.addEventListener('click', e => {
+    e.stopPropagation();
+    if (done) return;
+    const id = z.dataset.z;
+    if (id === w.id) {
+      done = true; z.classList.add('flash-ok');
+      const [x, y, r] = POS[id];
+      placed.innerHTML = leo(x, y, r); placed.classList.add('show');
+      stage.querySelectorAll('.zone').forEach(o => o.style.pointerEvents = 'none');
+      ctx.right();
+    } else {
+      z.classList.add('flash-bad'); setTimeout(() => z.classList.remove('flash-bad'), 600);
+      ctx.wrong();
+    }
+  }));
+}
+function placeRound() { const six = ['shang', 'xia', 'zuo', 'you', 'li', 'wai']; return shuffle(six.concat(sample(six, 2))).map(id => W[id]); }
+
+/* 4 · ¡A moverse! (lo juzga la profe) */
+let leonDiceMode = false;
+function startMove(game) {
+  roundId++;
+  const ui = gameShell(game, false);
+  ui.stage.innerHTML = `<div class="intro">
+    <p>La profe lee la palabra en voz alta (o la escuchan con 🔊) y el alumno hace el movimiento. Después la profe toca ✓ o ✗.</p>
+    <p>En <b>León dice</b>, solo hay que moverse si aparece “León dice”. ¡Si no, quieto como una estatua!</p>
+    <div class="choices"><button class="btn" data-mode="0">Jugar normal</button><button class="btn btn-soft" data-mode="1">Jugar a León dice</button></div>
+  </div>`;
+  ui.stage.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => {
+    leonDiceMode = b.dataset.mode === '1';
+    runRound(game, game.makeRound());
+  }));
+}
+function renderMove(item, stage, ctx) {
+  const w = item.w;
+  stage.innerHTML = `<div class="move-card"><div class="count">3</div></div>`;
+  const card = stage.querySelector('.move-card');
+  let n = 3;
+  const tick = () => {
+    if (!ctx.alive()) return;
+    n--;
+    if (n > 0) { card.innerHTML = `<div class="count">${n}</div>`; setTimeout(tick, 650); return; }
+    const [emo, act] = MOVES[w.id];
+    card.innerHTML = `
+      ${item.says ? '<div class="says">León dice:</div>' : '<div class="says" style="visibility:hidden">·</div>'}
+      <div class="move-word pop">${zw(w)}</div>
+      <button class="speak-inline chip" data-speak="${w.zh}">🔊 Escuchar</button>
+      <div class="helpbox" hidden>${item.says ? `${emo} ${act}` : '🙊 ¡León no lo dijo! Había que quedarse quieto.'}</div>
+      <div class="teacher">
+        <button class="btn btn-soft btn-small" data-help>💡 Ver ayuda</button>
+        <button class="btn btn-ok" data-yes>✓ ¡Lo hizo bien!</button>
+        <button class="btn btn-no" data-no>✗ Se equivocó</button>
+      </div>`;
+    speak(w.zh);
+    card.querySelector('[data-help]').addEventListener('click', e => { card.querySelector('.helpbox').hidden = false; e.currentTarget.remove(); });
+    card.querySelector('[data-yes]').addEventListener('click', () => { card.querySelector('.helpbox').hidden = false; ctx.right(); });
+    card.querySelector('[data-no]').addEventListener('click', () => { card.querySelector('.helpbox').hidden = false; ctx.fail(); });
+  };
+  setTimeout(tick, 650);
+}
+
+/* 5 · Memotest */
+function startMemo(game) {
+  roundId++;
+  const ui = gameShell(game, false);
+  let pairs = 6, players = 1;
+  ui.stage.innerHTML = `<div class="intro">
+    <p>¿Cuántas parejas?</p>
+    <div class="seg" data-g="pairs"><button class="chip" aria-pressed="true" data-v="6">6 parejas</button><button class="chip" aria-pressed="false" data-v="8">8 parejas</button><button class="chip" aria-pressed="false" data-v="12">¡Las 12!</button></div>
+    <p>¿Quién juega?</p>
+    <div class="seg" data-g="players"><button class="chip" aria-pressed="true" data-v="1">Solo el alumno</button><button class="chip" aria-pressed="false" data-v="2">Alumno contra profe</button></div>
+    <div class="choices"><button class="btn" data-go>¡Empezar!</button></div>
+  </div>`;
+  ui.stage.querySelectorAll('.seg').forEach(seg => seg.addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    seg.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x === b));
+    if (seg.dataset.g === 'pairs') pairs = +b.dataset.v; else players = +b.dataset.v;
+  }));
+  ui.stage.querySelector('[data-go]').addEventListener('click', () => playMemo(game, pairs, players));
+}
+function playMemo(game, nPairs, players) {
+  const id = ++roundId, ui = gameShell(game);
+  const words = sample(WORDS, nPairs);
+  const cards = shuffle(words.flatMap(w => [{ w, kind: 'pic' }, { w, kind: 'zh' }]));
+  const names = ['Alumno', 'Profe'], pts = [0, 0];
+  let turn = 0, first = null, lock = false, found = 0, tries = 0;
+  ui.stage.innerHTML = `
+    ${players === 2 ? `<div class="scoreboard">${names.map((n, i) => `<span class="player" data-p="${i}">${n}: <b>0</b></span>`).join('')}</div>` : ''}
+    <div class="memo-grid">${cards.map((c, i) => `
+      <button class="mcard" data-i="${i}" aria-label="Carta ${i + 1}">
+        <span class="mcard-in">
+          <span class="mface back">${lion(false)}</span>
+          <span class="mface front">${c.kind === 'pic' ? `${scene(c.w.id)}<span class="lbl">${c.w.es}</span>` : zw(c.w)}</span>
+        </span>
+      </button>`).join('')}</div>`;
+  const drawTurn = () => ui.stage.querySelectorAll('.player').forEach((p, i) => { p.classList.toggle('turn', i === turn); p.querySelector('b').textContent = pts[i]; });
+  drawTurn(); ui.progress(0, nPairs);
+  ui.stage.querySelectorAll('.mcard').forEach(b => b.addEventListener('click', () => {
+    if (lock || b.classList.contains('up')) return;
+    const c = cards[+b.dataset.i];
+    b.classList.add('up');
+    if (c.kind === 'zh') speak(c.w.zh);
+    if (!first) { first = { b, c }; return; }
+    tries++;
+    const a = first; first = null;
+    if (a.c.w === c.w) {
+      [a.b, b].forEach(x => x.classList.add('done'));
+      found++; pts[turn]++; drawTurn(); ui.progress(found, nPairs);
+      ui.good(`¡${c.w.zh} = ${c.w.es}!`);
+      if (found === nPairs) setTimeout(() => { if (id === roundId) memoEnd(game, nPairs, tries, players, pts, names); }, 1200);
+    } else {
+      lock = true; [a.b, b].forEach(x => x.classList.add('miss'));
+      if (players === 2) { turn = 1 - turn; ui.bad(`¡Uy! Ahora le toca a ${names[turn] === 'Profe' ? 'la profe' : 'el alumno'}`); }
+      else ui.bad('¡No son pareja! Acordate dónde estaban');
+      setTimeout(() => { [a.b, b].forEach(x => x.classList.remove('up', 'miss')); lock = false; drawTurn(); }, 1300);
+    }
+  }));
+}
+function memoEnd(game, nPairs, tries, players, pts, names) {
+  let stars, title, line;
+  if (players === 2) {
+    stars = 3;
+    title = pts[0] > pts[1] ? '¡Ganó el alumno!' : pts[0] < pts[1] ? '¡Ganó la profe!' : '¡Empate!';
+    line = `Alumno <b>${pts[0]}</b> · Profe <b>${pts[1]}</b>`;
+  } else {
+    stars = tries <= nPairs + 3 ? 3 : tries <= nPairs * 2 + 2 ? 2 : 1;
+    title = '¡Encontraste todas!';
+    line = `Lo lograste en <b>${tries}</b> intentos`;
+  }
+  saveBest(game, stars);
+  endScreen(game, { title, stars, line, note: 'Las parejas eran el dibujo y la palabra en chino.' });
+}
+
+/* 6 · Contrarios */
+const OPP_WORDS = WORDS.filter(w => w.opp);
+function renderOpposite(w, stage, ctx) {
+  const right = W[w.opp];
+  const others = shuffle(OPP_WORDS.filter(x => x !== w && x !== right)).slice(0, 2);
+  const opts = shuffle([right, ...others]);
+  stage.innerHTML = `
+    <p class="question">¿Cuál es el contrario de…</p>
+    <div class="scene-box pop" style="max-width:420px">${scene(w.id)}</div>
+    <div class="prompt"><span>…</span>${zw(w)}<span>?</span></div>
+    <div class="options col3">${opts.map((o, i) => `<button class="opt zh-opt small" data-i="${i}">${zw(o)}</button>`).join('')}</div>`;
+  bindOptions(stage, opts, o => o === right, ctx, o => {
+    speak(o.zh);
+    const box = stage.querySelector('.scene-box');
+    box.innerHTML = scene(o.id); box.classList.remove('pop'); void box.offsetWidth; box.classList.add('pop');
+  });
+}
+
+/* 7 · Ruleta con objetos de verdad */
+function startWheel(game) {
+  roundId++;
+  const ui = gameShell(game, false);
+  ui.stage.innerHTML = `<div class="intro">
+    <p>Tengan a mano: ✏️ un lápiz, 📏 una regla, 🖍️ un crayón o 🧸 un peluche, y también 📘 un cuaderno, 🎒 una mochila y 🥤 un vaso.</p>
+    <p>Giren la ruleta y pongan el objeto donde dice la palabra en chino. La profe toca ✓ o ✗.</p>
+    <div class="choices"><button class="btn" data-go>¡Vamos!</button></div>
+  </div>`;
+  ui.stage.querySelector('[data-go]').addEventListener('click', () => runRound(game, game.makeRound()));
+}
+let wheelRot = 0;
+function wheelSVG() {
+  const c = ['#ffd3e0', '#fff0b3', '#cfe6ff', '#c8eed8', '#e2d8ff', '#ffd9c2'];
+  let s = '<svg class="wheel" viewBox="0 0 300 300" aria-hidden="true"><circle cx="150" cy="150" r="146" fill="#f59f3a"/>';
+  WORDS.forEach((w, i) => {
+    const a0 = (i * 30 - 105) * Math.PI / 180, a1 = (i * 30 - 75) * Math.PI / 180, R = 138;
+    s += `<path d="M150 150 L${(150 + R * Math.cos(a0)).toFixed(1)} ${(150 + R * Math.sin(a0)).toFixed(1)} A${R} ${R} 0 0 1 ${(150 + R * Math.cos(a1)).toFixed(1)} ${(150 + R * Math.sin(a1)).toFixed(1)} Z" fill="${c[i % 6]}" stroke="#fff" stroke-width="2"/>`;
+    s += `<text transform="rotate(${i * 30} 150 150)" x="150" y="52" text-anchor="middle" font-size="22" font-family="'Noto Sans SC',sans-serif" font-weight="700" fill="#3a2e4d">${w.zh}</text>`;
+  });
+  return s + `<circle cx="150" cy="150" r="22" fill="#fff" stroke="#f59f3a" stroke-width="5"/></svg>`;
+}
+function renderWheel(w, stage, ctx) {
+  stage.innerHTML = `
+    <div class="wheel-wrap"><div class="pointer"></div><div class="wheel-rot" style="transform:rotate(${wheelRot}deg)">${wheelSVG()}</div></div>
+    <div class="row-actions" data-spinrow><button class="btn" data-spin>🎡 ¡Girar!</button></div>
+    <div data-task></div>`;
+  const rot = stage.querySelector('.wheel-rot'), task = stage.querySelector('[data-task]');
+  rot.style.transition = 'transform 3.2s cubic-bezier(.17,.67,.21,1)';
+  stage.querySelector('[data-spin]').addEventListener('click', () => {
+    stage.querySelector('[data-spinrow]').remove();
+    const k = WORDS.indexOf(w);
+    const delta = (((-k * 30 - wheelRot) % 360) + 360) % 360;
+    wheelRot += 1080 + delta + (Math.random() * 16 - 8);
+    rot.style.transform = `rotate(${wheelRot}deg)`;
+    setTimeout(() => {
+      if (!ctx.alive()) return;
+      wheelRot = Math.round(wheelRot / 30) * 30;
+      const m = pick(MOVERS);
+      let things, spanish;
+      if (w.id === 'zhong') {
+        const [r1, r2] = sample(REFS, 2);
+        things = `<span class="thing"><span class="emo">${m.e}</span>${m.n}</span>${zw(w)}<span class="thing"><span class="emo">${r1.e} ${r2.e}</span>${r1.n} y ${r2.n}</span>`;
+        spanish = `Poné ${m.n} entre ${r1.n} y ${r2.n}.`;
+      } else {
+        const r = pick(w.id === 'li' || w.id === 'wai' ? CONTAINERS : REFS);
+        things = `<span class="thing"><span class="emo">${m.e}</span>${m.n}</span>${zw(w)}<span class="thing"><span class="emo">${r.e}</span>${r.n}</span>`;
+        spanish = `Poné ${m.n} ${de(PREP[w.id], r.n)}.`;
+      }
+      speak(w.zh);
+      task.innerHTML = `<div class="move-card pop" style="min-height:0">
+        <div class="challenge">${things}</div>
+        <div class="helpbox" hidden>${spanish}</div>
+        <div class="teacher">
+          <button class="btn btn-soft btn-small" data-help>💡 Ver ayuda</button>
+          <button class="btn btn-ok" data-yes>✓ ¡Lo hizo bien!</button>
+          <button class="btn btn-no" data-no>✗ Se equivocó</button>
+        </div></div>`;
+      const help = task.querySelector('.helpbox');
+      task.querySelector('[data-help]').addEventListener('click', e => { help.hidden = false; e.currentTarget.remove(); });
+      task.querySelector('[data-yes]').addEventListener('click', () => { help.hidden = false; ctx.right(); });
+      task.querySelector('[data-no]').addEventListener('click', () => { help.hidden = false; ctx.fail(); });
+      task.scrollIntoView && task.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 3300);
+  });
+}
+
+const GAMES = [
+  { id: 'aprender', name: 'Conocé las palabras', color: 'sky', mins: 5, desc: 'Mirá los dibujos y escuchá las 12 palabras.',
+    instr: 'Tocá cada tarjeta para ver qué significa.', start: showLearn },
+  { id: 'donde', name: '¿Dónde está León?', color: 'pink', mins: 8, desc: 'Mirá el dibujo y elegí la palabra.',
+    instr: 'Mirá dónde está León y tocá la palabra correcta.', render: renderWhere, makeRound: () => sample(WORDS, 8) },
+  { id: 'ponelo', name: '¡Ponelo en su lugar!', color: 'mint', mins: 8, desc: 'Leé la palabra y llevá a León a ese lugar.',
+    instr: 'Tocá el lugar donde tiene que ir León.', render: renderPlace, makeRound: placeRound },
+  { id: 'moverse', name: '¡A moverse!', color: 'lemon', mins: 8, desc: 'Levantate y movete como dice la palabra.',
+    instr: 'Leé la palabra y hacé el movimiento con todo el cuerpo.', render: renderMove, start: startMove, delay: 1100,
+    makeRound: () => sample(WORDS, 10).map(w => ({ w, says: leonDiceMode ? Math.random() < .7 : true })) },
+  { id: 'memo', name: 'Memotest', color: 'lilac', mins: 10, desc: 'Encontrá cada dibujo con su palabra.',
+    instr: 'Dá vuelta dos cartas. ¡Buscá el dibujo y su palabra en chino!', start: startMemo },
+  { id: 'contrarios', name: 'Contrarios', color: 'lemon', mins: 6, desc: 'Arriba y abajo, adentro y afuera…',
+    instr: 'Elegí la palabra que dice lo contrario.', render: renderOpposite, makeRound: () => shuffle(OPP_WORDS) },
+  { id: 'ruleta', name: 'Ruleta de objetos', color: 'pink', mins: 10, desc: 'Girá la ruleta y acomodá cosas de verdad.',
+    instr: 'Girá la ruleta y poné el objeto en el lugar que dice.', render: renderWheel, start: startWheel, delay: 1100,
+    makeRound: () => sample(WORDS, 8) },
+];
+
+/* =========================================================
+   6. PANTALLAS: INICIO Y FINAL
+   ========================================================= */
+function showHome() {
+  roundId++;
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  const best = store.get('best', {});
+  const total = GAMES.reduce((s, g) => s + g.mins, 0);
+  $app.innerHTML = `
+    <header class="hero">
+      <div class="mascot">${lion(false)}</div>
+      <div class="hero-text">
+        <h1>¿Dónde está León?<span class="zh-title">上面！</span></h1>
+        <p>Juegos para aprender las posiciones en chino.</p>
+      </div>
+      ${pinyinChip()}
+    </header>
+    <p class="plan">Para una clase de una hora, jugá en orden: <b>${total} minutos</b> de juegos y 5 de cierre.</p>
+    <main class="game-grid">
+      ${GAMES.map((g, i) => `
+        <article class="game-card" style="--tint:var(--${g.color})">
+          <span class="badge">${i + 1}</span>
+          <div class="art">${ICONS[g.id]}</div>
+          <h2>${g.name}</h2>
+          <p>${g.desc}</p>
+          <div class="bottom">
+            ${best[g.id] ? starsHTML(best[g.id]) : `<span class="mins">⏱ ${g.mins} min</span>`}
+            <button class="btn" data-start="${i}">¡Jugar!</button>
+          </div>
+        </article>`).join('')}
+    </main>
+    <p class="foot">12 palabras: ${WORDS.map(w => w.zh).join(' ')}</p>`;
+  $app.querySelectorAll('[data-start]').forEach(b => b.addEventListener('click', () => startGame(GAMES[+b.dataset.start])));
+  window.scrollTo(0, 0);
+}
+
+function saveBest(game, stars) { const best = store.get('best', {}); best[game.id] = Math.max(best[game.id] || 0, stars); store.set('best', best); }
+
+function endScreen(game, o) {
+  roundId++;
+  $app.innerHTML = `
+    <div class="end pop" style="--tint:var(--${game.color})">
+      <div class="mascot">${lion(true)}</div>
+      <h2>${o.title}</h2>
+      ${starsHTML(o.stars)}
+      <p class="score">${o.line}</p>
+      <p class="note">${o.note}</p>
+      ${o.extra || ''}
+      <div class="end-actions">
+        ${o.review ? '<button class="btn" data-review>Repasar las que fallé</button>' : ''}
+        <button class="btn ${o.review ? 'btn-soft' : ''}" data-again>Jugar otra vez</button>
+        <button class="btn btn-soft" data-home>Volver al menú</button>
+      </div>
+    </div>`;
+  const rv = $app.querySelector('[data-review]');
+  if (rv) rv.addEventListener('click', o.review);
+  $app.querySelector('[data-again]').addEventListener('click', () => startGame(game));
+  window.scrollTo(0, 0);
+  confetti();
+}
+
+function showEnd(game, score, total, missed, isReview) {
+  const r = score / total, stars = r >= .9 ? 3 : r >= .6 ? 2 : 1;
+  if (!isReview) saveBest(game, stars);
+  const words = [...new Set(missed.map(q => q.w || q))];
+  endScreen(game, {
+    title: '¡Terminaste!', stars,
+    line: `Acertaste <b>${score}</b> de <b>${total}</b> a la primera`,
+    note: stars === 3 ? '¡Sos un genio de las posiciones!' : stars === 2 ? '¡Muy buen trabajo!' : '¡Bien! Practicando sale cada vez mejor.',
+    extra: words.length ? `<div class="review"><h3>Para repasar</h3><ul>${words.map(w => `<li>${zw(w)} ${w.es}</li>`).join('')}</ul></div>` : '',
+    review: missed.length ? () => runRound(game, shuffle(missed), true) : null,
+  });
+}
+
+function confetti() {
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const colors = ['#ffd3e0', '#fff0b3', '#cfe6ff', '#c8eed8', '#e2d8ff', '#f59f3a'];
+  for (let i = 0; i < 46; i++) {
+    const c = document.createElement('span');
+    c.className = 'confetti';
+    c.style.left = Math.random() * 100 + 'vw';
+    c.style.background = colors[i % colors.length];
+    c.style.setProperty('--dx', (Math.random() * 160 - 80) + 'px');
+    c.style.animationDuration = (1.8 + Math.random() * 1.6) + 's';
+    c.style.animationDelay = (Math.random() * .4) + 's';
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 4200);
+  }
+}
+
+window.Posiciones = { WORDS, GAMES, optionsFor, SCENES };
+showHome();
+</script>
+</body>
+</html>
